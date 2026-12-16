@@ -24,10 +24,9 @@ jobs:
           persist-credentials: false
       - name: Extract the rendered bookdown site
         run: |
-          unzip -q bookdown.zip "bookdown/_book/*"
+          unzip -q bookdown.zip "bookdown/_book/*" -x "*.[Pp][Dd][Ff]" "*.[Tt][Ee][Xx]"
           test -s bookdown/_book/index.html
           test -s bookdown/_book/ch-introduction.html
-          test -s bookdown/_book/chapter-01-review.pdf
       - uses: actions/upload-pages-artifact@v4
         with:
           path: bookdown/_book
